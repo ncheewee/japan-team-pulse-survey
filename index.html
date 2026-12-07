@@ -516,7 +516,7 @@
   <!-- STEP 5: SUGGESTIONS -->
   <div class="card" id="step-5">
     <div class="section-title">&#x1F4A1; Suggestions <span class="jp">&#x63D0;&#x6848;</span></div>
-    <div class="section-desc">What ideas do you have to make our team better?<br><span style="font-size:.82rem;color:#7a7c6c">&#x30C1;&#x30FC;&#x30E0;&#x3092;&#x3088;&#x308A;&#x826F;&#x304F;&#x3059;&#x308B;&#x305F;&#x3081;&#x306E;&#x30A2;&#x30A4;&#x30C7;&#x30A2;&#x306F;&#x3042;&#x308A;&#x307E;&#x3059;&#x304B;&#xFF1F;</span></div>
+    <div class="section-desc" id="r-suggest-desc">What ideas do you have to make our team better?<br><span style="font-size:.82rem;color:#7a7c6c">&#x30C1;&#x30FC;&#x30E0;&#x3092;&#x3088;&#x308A;&#x826F;&#x304F;&#x3059;&#x308B;&#x305F;&#x3081;&#x306E;&#x30A2;&#x30A4;&#x30C7;&#x30A2;&#x306F;&#x3042;&#x308A;&#x307E;&#x3059;&#x304B;&#xFF1F;</span></div>
     <label class="field-label">Your suggestions <span class="jp">&#x3042;&#x306A;&#x305F;&#x306E;&#x63D0;&#x6848;</span></label>
     <p class="field-hint">&#x1F4AC; Type in English or Japanese / &#x82F1;&#x8A9E;&#x307E;&#x305F;&#x306F;&#x65E5;&#x672C;&#x8A9E;&#x3067;&#x5165;&#x529B;&#x3067;&#x304D;&#x307E;&#x3059;</p>
     <textarea id="suggestions" rows="5" placeholder="Any ideas or improvements&hellip; / &#x30A2;&#x30A4;&#x30C7;&#x30A2;&#x3084;&#x6539;&#x5584;&#x70B9;&hellip;" oninput="scheduleTranslation('suggestions','suggestions-trans')"></textarea>
@@ -541,7 +541,7 @@
       </div>
     </div>
 
-    <div class="section-desc">Now, for this round: name <strong>one thing</strong> you personally commit to doing to help create a better workplace.<br><span style="font-size:.82rem;color:#7a7c6c">今回も、より良い職場を作るために、個人的に<strong>一つのこと</strong>を責任をもってやり遂げます。</span></div>
+    <div class="section-desc" id="r-commit-prompt">Now, for this round: name <strong>one thing</strong> you personally commit to doing to help create a better workplace.<br><span style="font-size:.82rem;color:#7a7c6c">今回も、より良い職場を作るために、個人的に<strong>一つのこと</strong>を責任をもってやり遂げます。</span></div>
     <div class="commitment-wrap">
       <div class="pledge-icon">🤝</div>
       <p class="field-hint" style="text-align:center;margin-bottom:6px">💬 Type in English or Japanese / 英語または日本語で入力できます</p>
@@ -630,7 +630,7 @@
   <div id="thank-you" class="card">
     <div class="ty-icon" id="r-ty-icon">🎆</div>
     <h2>Thank you! <span class="jp">ありがとうございます！</span></h2>
-    <p>Your feedback has been received anonymously and will help shape a better workplace for everyone.<br><br>
+    <p id="r-ty-body">Your feedback has been received anonymously and will help shape a better workplace for everyone.<br><br>
     <span style="color:#7a6c72;font-size:.85rem">あなたのフィードバックは匿名で受け取られ、全員にとってより良い職場づくりに役立てられます。</span></p>
   </div>
 </div>
@@ -686,12 +686,22 @@
     "Winter 2026": {
       theme: "winter", no: 4, headerIcon: "\u2744\uFE0F", celebrateIcon: "\u26C4", commitIcon: "\u2744\uFE0F",
       titleEn: "Winter", titleJp: "\u51AC\u306E\u30C1\u30FC\u30E0\u30D1\u30EB\u30B9\u30B5\u30FC\u30D9\u30A4",
-      badge: "\u2744\uFE0F WINTER 2026 \u00B7 ROUND 4 \u00B7 \u51AC\u306E\u30B5\u30FC\u30D9\u30A4\u30FB\u7B2C4\u56DE",
-      introEn: "Round four, wrapping 2026. Your honest feedback helps us grow together. This survey is <strong>completely anonymous</strong>.",
-      introJp: "\u7B2C4\u56DE\u3001\u5E742026\u5E74\u306E\u307E\u3068\u3081\u3067\u3059\u3002\u6B63\u76F4\u306A\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u304C\u79C1\u305F\u3061\u306E\u6210\u9577\u3092\u52A9\u3051\u307E\u3059\u3002\u3053\u306E\u30A2\u30F3\u30B1\u30FC\u30C8\u306F<strong>\u5B8C\u5168\u306B\u533F\u540D</strong>\u3067\u3059\u3002",
+      badge: "\u2744\uFE0F WINTER 2026 \u00B7 ROUND 4 OF 4 \u00B7 LAST OF THE YEAR \u00B7 \u51AC\u306E\u30B5\u30FC\u30D9\u30A4\u30FB\u7B2C4\u56DE\uFF08\u4ECA\u5E74\u6700\u5F8C\uFF09",
+      introEn: "Round four \u2014 the last of 2026. Help us close the year and look toward a brand new 2027. This survey is <strong>completely anonymous</strong>.",
+      introJp: "\u7B2C4\u56DE\u30012026\u5E74\u6700\u5F8C\u306E\u30B5\u30FC\u30D9\u30A4\u3067\u3059\u3002\u4ECA\u5E74\u3092\u7DE0\u3081\u304F\u304F\u308A\u3001\u65B0\u3057\u30442027\u5E74\u306B\u5411\u3051\u307E\u3057\u3087\u3046\u3002\u3053\u306E\u30A2\u30F3\u30B1\u30FC\u30C8\u306F<strong>\u5B8C\u5168\u306B\u533F\u540D</strong>\u3067\u3059\u3002",
       priorEn: "Autumn", priorJp: "\u79CB",
-      bottleneckEn: "Wrapping 2026 and heading into the new year, what\u2019s your biggest concern?",
-      bottleneckJp: "\u5E742026\u5E74\u3092\u307E\u3068\u3081\u65B0\u5E74\u306B\u5411\u3051\u3066\u3001\u6700\u3082\u6C17\u306B\u306A\u308B\u3053\u3068\u306F\u4F55\u3067\u3059\u304B\uFF1F",
+      bottleneckEn: "As we close 2026 and look toward a brand new 2027, what\u2019s your biggest concern?",
+      bottleneckJp: "2026\u5E74\u3092\u7DE0\u3081\u304F\u304F\u308A\u3001\u65B0\u3057\u30442027\u5E74\u306B\u5411\u3051\u3066\u3001\u6700\u3082\u6C17\u306B\u306A\u308B\u3053\u3068\u306F\u4F55\u3067\u3059\u304B\uFF1F",
+      suggestDescEn: "What ideas do you have to make 2027 better for our team?",
+      suggestDescJp: "2027\u5E74\u3001\u30C1\u30FC\u30E0\u3092\u3088\u308A\u826F\u304F\u3059\u308B\u305F\u3081\u306E\u30A2\u30A4\u30C7\u30A2\u306F\u3042\u308A\u307E\u3059\u304B\uFF1F",
+      suggestPlaceholder: "Ideas for 2027\u2026 / 2027\u5E74\u306B\u5411\u3051\u305F\u30A2\u30A4\u30C7\u30A2\u2026",
+      commitTitleEn: "Your 2027 Commitment",
+      commitTitleJp: "2027\u5E74\u306E\u30B3\u30DF\u30C3\u30C8\u30E1\u30F3\u30C8",
+      commitPromptEn: "For a brand new 2027: name <strong>one thing</strong> you personally commit to doing to help create a better workplace.",
+      commitPromptJp: "\u65B0\u3057\u30442027\u5E74\u306B\u5411\u3051\u3066\u3001\u3088\u308A\u826F\u3044\u8077\u5834\u3092\u4F5C\u308B\u305F\u3081\u306B\u3001\u500B\u4EBA\u7684\u306B<strong>\u4E00\u3064\u306E\u3053\u3068</strong>\u3092\u8CAC\u4EFB\u3092\u3082\u3063\u3066\u3084\u308A\u9042\u3052\u307E\u3059\u3002",
+      commitPlaceholder: "In 2027, I commit to\u2026 / 2027\u5E74\u3001\u79C1\u306F\u2026\u3059\u308B\u3053\u3068\u3092\u8CAC\u4EFB\u3092\u3082\u3063\u3066\u3084\u308A\u9042\u3052\u307E\u3059",
+      tyEn: "Your feedback has been received anonymously and will help us start a brand new 2027 together.",
+      tyJp: "\u3042\u306A\u305F\u306E\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u306F\u533F\u540D\u3067\u53D7\u3051\u53D6\u3089\u308C\u3001\u65B0\u3057\u30442027\u5E74\u306E\u59CB\u307E\u308A\u306B\u5F79\u7ACB\u3066\u3089\u308C\u307E\u3059\u3002",
       petals: ["#ffffff", "#e8f1ff", "#c5d8f0", "#dce8f5", "#a8c5e2"]
     }
   };
@@ -709,9 +719,28 @@
     set("r-intro", R.introEn + '<br><span id="r-intro-jp" style="font-size:.85rem;color:#7a6c72">' + R.introJp + "</span>");
     set("r-submit-label", "Submit Survey " + R.celebrateIcon + " / \u9001\u4FE1\u3059\u308B");
     set("r-ty-icon", R.celebrateIcon);
-    set("r-commit-title", R.commitIcon + ' Your Personal Commitment <span class="jp">\u500B\u4EBA\u306E\u30B3\u30DF\u30C3\u30C8\u30E1\u30F3\u30C8</span>');
-    set("r-rv-commit", R.commitIcon + " Personal Commitment / \u500B\u4EBA\u306E\u30B3\u30DF\u30C3\u30C8\u30E1\u30F3\u30C8");
+    set("r-commit-title", R.commitIcon + " " + (R.commitTitleEn || "Your Personal Commitment") +
+        ' <span class="jp">' + (R.commitTitleJp || "\u500B\u4EBA\u306E\u30B3\u30DF\u30C3\u30C8\u30E1\u30F3\u30C8") + "</span>");
+    set("r-rv-commit", R.commitIcon + " " + (R.commitTitleEn || "Personal Commitment") + " / " +
+        (R.commitTitleJp || "\u500B\u4EBA\u306E\u30B3\u30DF\u30C3\u30C8\u30E1\u30F3\u30C8"));
     set("r-bottleneck-q", R.bottleneckEn + ' <span class="jp">' + R.bottleneckJp + "</span>");
+    if (R.suggestDescEn) {
+      set("r-suggest-desc", R.suggestDescEn + '<br><span style="font-size:.82rem;color:#7a7c6c">' + R.suggestDescJp + "</span>");
+    }
+    if (R.commitPromptEn) {
+      set("r-commit-prompt", R.commitPromptEn + '<br><span style="font-size:.82rem;color:#7a7c6c">' + R.commitPromptJp + "</span>");
+    }
+    if (R.suggestPlaceholder) {
+      const s = document.getElementById("suggestions");
+      if (s) s.placeholder = R.suggestPlaceholder;
+    }
+    if (R.commitPlaceholder) {
+      const c = document.getElementById("commitment");
+      if (c) c.placeholder = R.commitPlaceholder;
+    }
+    if (R.tyEn) {
+      set("r-ty-body", R.tyEn + '<br><br><span style="color:#7a6c72;font-size:.85rem">' + R.tyJp + "</span>");
+    }
 
     if (R.priorEn) {
       set("r-progress-q", "\u{1F504} Since the " + R.priorEn + ' survey, how do things feel? <span class="jp">' +
