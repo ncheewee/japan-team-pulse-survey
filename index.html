@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="survey-closed">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,6 +31,17 @@
     --amber:          #d97e46;
     --off-white:      #fdf8f2;
     --shadow:         0 4px 24px rgba(90,45,15,.2);
+  }
+  :root[data-theme="winter"] {
+    --primary:        #4a8ec2;
+    --primary-dark:   #1c3d5e;
+    --primary-mid:    #7eb6d9;
+    --primary-light:  #e8f2fb;
+    --secondary:      #7a93a8;
+    --secondary-dark: #1a2e42;
+    --amber:          #7eb6d9;
+    --off-white:      #f4f8fc;
+    --shadow:         0 4px 24px rgba(20,40,70,.22);
   }
   body {
     font-family: 'Helvetica Neue', 'Segoe UI', Arial, 'Hiragino Sans', sans-serif;
@@ -68,6 +79,23 @@
     30%  { transform: translateY(30vh) rotate(140deg) translateX(25px); opacity:.6; }
     60%  { transform: translateY(65vh) rotate(280deg) translateX(-20px); opacity:.4; }
     100% { transform: translateY(110vh) rotate(400deg) translateX(15px); opacity:0; }
+  }
+  /* ---- Winter skin: snow falling on a night-blue sky ---- */
+  :root[data-theme="winter"] body {
+    background: linear-gradient(160deg, #0b1a2e 0%, #122844 50%, #1a3a5c 100%);
+  }
+  :root[data-theme="winter"] .petal {
+    top:-40px; bottom:auto; border-radius:50%;
+    clip-path: none;
+    background: radial-gradient(circle, #ffffff 0%, rgba(255,255,255,.15) 75%);
+    box-shadow: 0 0 6px 2px rgba(255,255,255,.4);
+    animation-name: snowfall;
+  }
+  @keyframes snowfall {
+    0%   { transform: translateY(0) translateX(0); opacity:.85; }
+    30%  { transform: translateY(30vh) translateX(18px); opacity:.7; }
+    60%  { transform: translateY(65vh) translateX(-14px); opacity:.5; }
+    100% { transform: translateY(110vh) translateX(10px); opacity:0; }
   }
   .container { position:relative; z-index:1; max-width:720px; margin:0 auto; padding:32px 20px 60px; }
   .header { text-align:center; background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:36px 28px 28px; margin-bottom:28px; }
@@ -611,10 +639,10 @@
   const SHEET_URL = "https://script.google.com/macros/s/AKfycbxi0KEzfuD35hl84N1cLclQbrlL6i0ug9KDlb0AfjjADpDxb9uwx07P5trVKWj7I46q/exec";
   // One value to change each round — the Apps Script auto-creates a tab named this in the same spreadsheet.
   // No new Sheet or new Apps Script deployment needed next quarter, just update this string.
-  const SURVEY_ROUND = "Autumn 2026";
+  const SURVEY_ROUND = "Winter 2026";
   // Flip SURVEY_OPEN to true when the team is invited. Until then the
   // landing page shows a closed message and the form cannot be submitted.
-  const SURVEY_OPEN = false;
+  const SURVEY_OPEN = true;
 
   /* ---------------------------------------------------------------------------
      Every round-specific difference lives here. Changing SURVEY_ROUND above is
@@ -654,6 +682,17 @@
       bottleneckEn: "Heading into Q4 year-end close, what\u2019s your biggest concern?",
       bottleneckJp: "\u7B2C4\u56DB\u534A\u671F\u30FB\u5E74\u5EA6\u672B\u306B\u5411\u3051\u3066\u3001\u6700\u3082\u6C17\u306B\u306A\u308B\u3053\u3068\u306F\u4F55\u3067\u3059\u304B\uFF1F",
       petals: ["#e8a35c", "#c1502e", "#b8461f", "#d97e46", "#8a3a1a"]
+    },
+    "Winter 2026": {
+      theme: "winter", no: 4, headerIcon: "\u2744\uFE0F", celebrateIcon: "\u26C4", commitIcon: "\u2744\uFE0F",
+      titleEn: "Winter", titleJp: "\u51AC\u306E\u30C1\u30FC\u30E0\u30D1\u30EB\u30B9\u30B5\u30FC\u30D9\u30A4",
+      badge: "\u2744\uFE0F WINTER 2026 \u00B7 YEAR-END \u00B7 \u51AC\u306E\u30B5\u30FC\u30D9\u30A4",
+      introEn: "Year-end round! Your honest feedback helps us grow together. This survey is <strong>completely anonymous</strong>.",
+      introJp: "\u5E74\u672B\u306E\u30E9\u30A6\u30F3\u30C9\u3067\u3059\u3002\u6B63\u76F4\u306A\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u304C\u79C1\u305F\u3061\u306E\u6210\u9577\u3092\u52A9\u3051\u307E\u3059\u3002\u3053\u306E\u30A2\u30F3\u30B1\u30FC\u30C8\u306F<strong>\u5B8C\u5168\u306B\u533F\u540D</strong>\u3067\u3059\u3002",
+      priorEn: "Summer", priorJp: "\u590F",
+      bottleneckEn: "Heading into the new year, what\u2019s the biggest bottleneck?",
+      bottleneckJp: "\u65B0\u5E74\u306B\u5411\u3051\u3066\u3001\u6700\u5927\u306E\u30DC\u30C8\u30EB\u30CD\u30C3\u30AF\u306F\u4F55\u3067\u3059\u304B\uFF1F",
+      petals: ["#ffffff", "#e8f1ff", "#c5d8f0", "#dce8f5", "#a8c5e2"]
     }
   };
 
@@ -714,9 +753,11 @@
   function generateLeaves() {
     const w = document.getElementById("petals");
     const autumn = R.theme === "autumn";
-    for (let i = 0; i < 28; i++) {
+    const winter = R.theme === "winter";
+    const count = winter ? 40 : 28;
+    for (let i = 0; i < count; i++) {
       const p = document.createElement("div"); p.className = "petal";
-      const sz = autumn ? 9 + Math.random() * 10 : 4 + Math.random() * 5;
+      const sz = autumn ? 9 + Math.random() * 10 : winter ? 3 + Math.random() * 6 : 4 + Math.random() * 5;
       p.style.left = Math.random() * 100 + "%";
       p.style.width = sz + "px";
       p.style.height = (autumn ? sz * 0.9 : sz) + "px";
@@ -726,6 +767,11 @@
         p.style.background = `radial-gradient(ellipse at 40% 30%, ${c1} 55%, ${c2} 100%)`;
         p.style.animationDuration = (6 + Math.random() * 9) + "s";
         p.style.opacity = 0.5 + Math.random() * 0.4;
+      } else if (winter) {
+        p.style.background = `radial-gradient(circle, ${c1} 0%, rgba(255,255,255,0) 75%)`;
+        p.style.boxShadow = `0 0 5px 1px ${c1}aa`;
+        p.style.animationDuration = (8 + Math.random() * 10) + "s";
+        p.style.opacity = 0.4 + Math.random() * 0.5;
       } else {
         p.style.background = `radial-gradient(circle, ${c1} 0%, rgba(245,213,118,0) 75%)`;
         p.style.boxShadow = `0 0 6px 2px ${c1}99`;
